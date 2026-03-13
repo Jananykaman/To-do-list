@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>To-Do List</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>✨ My To-Do List</h1>
+
+<p>Total Tasks: {{ tasks|length }}</p>
+
+<form action="/add" method="post">
+<input type="text" name="task" placeholder="Enter new task..." required>
+<button type="submit">Add Task</button>
+</form>
+
+<ul>
+
+{% for task in tasks %}
+
+<li class="{% if task.done %}completed{% endif %}">
+
+{{ task.task }}
+
+<div class="buttons">
+<a href="/complete/{{ loop.index0 }}">✔</a>
+<a href="/delete/{{ loop.index0 }}">🗑</a>
+</div>
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</body>
+</html>
